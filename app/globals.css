@@ -1,26 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cosmos-bg: #00010a;
+  --cosmos-blue: #3355ff;
+  --cosmos-violet: #8844ff;
+  --cosmos-cyan: #44ccff;
+  --cosmos-green: #44ff88;
+  --cosmos-gold: #ffcc44;
+  --cosmos-red: #ff4455;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #00010a;
+  --color-foreground: #e2e8f0;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cosmos-bg);
+  color: #e2e8f0;
+  font-family: 'Space Mono', 'Courier New', monospace;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100,120,200,0.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100,120,200,0.5); }
+::selection { background: rgba(51,85,255,0.3); color: #fff; }
+
+canvas { outline: none; }
+
+/* Tailwind preflight resets button text-align to inherit (left).
+   Restore the browser default of centered text for all buttons. */
+button { text-align: center; }
+
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.text-glow-blue { text-shadow: 0 0 20px rgba(51,85,255,0.8), 0 0 60px rgba(51,85,255,0.4); }
+.text-glow-violet { text-shadow: 0 0 20px rgba(136,68,255,0.8), 0 0 60px rgba(136,68,255,0.4); }
+.text-glow-cyan { text-shadow: 0 0 20px rgba(68,204,255,0.8), 0 0 60px rgba(68,204,255,0.4); }
+.text-glow-gold { text-shadow: 0 0 20px rgba(255,204,68,0.8), 0 0 60px rgba(255,204,68,0.4); }
+
+.cosmos-grid {
+  background-image:
+    linear-gradient(rgba(51,85,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51,85,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.holographic {
+  background: linear-gradient(135deg, rgba(51,85,255,0.06) 0%, rgba(136,68,255,0.06) 25%, rgba(68,204,255,0.06) 50%, rgba(68,255,136,0.06) 75%, rgba(51,85,255,0.06) 100%);
+  background-size: 400% 400%;
+  animation: holographic 8s ease infinite;
+}
+
+@keyframes holographic {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-orbit { animation: orbit 20s linear infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  animation: shimmer 2.5s infinite;
+}
+
+.terminal-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #44ff88;
+}
+
+.scanline {
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,20,0.1) 2px, rgba(0,0,20,0.1) 4px);
+  pointer-events: none;
 }
