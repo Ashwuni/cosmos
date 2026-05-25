@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# COSMOS
 
-## Getting Started
+> AI-powered astronomy & astrology intelligence dashboard — live space weather, natal charts, and cosmic pattern discovery.
 
-First, run the development server:
+🌐 **[cosmos-ashwuni.vercel.app](https://cosmos-ashwuni.vercel.app)** · 🚧 Work in progress
+
+---
+
+## What it does
+
+COSMOS is a real-time space intelligence dashboard that connects live NASA/NOAA data with classical astrology computation and AI-driven research.
+
+| Feature | Details |
+|---|---|
+| **Natal Chart Engine** | True Placidus houses, JPL DE430 accuracy via `astronomy-engine`. Sun–Saturn <1 arcminute. |
+| **Live Space Weather** | Geomagnetic K-index, solar flares, ISS altitude — polled from NOAA/NASA in real time |
+| **Cosmic Feed** | Aggregated planetary, lunar, solar, and AI-generated event stream |
+| **Research Agent** | Claude-powered assistant with live NOAA + NASA context injection |
+| **Synastry Galaxy** | 3D star-field visualisation of cosmic compatibility profiles |
+| **Synchronicity Engine** | Exploratory pattern-correlation between celestial cycles and cultural data |
+| **Personality World** | Procedural 3D terrain seeded from a user's natal chart placements |
+
+---
+
+## Stack
+
+- **Framework** — Next.js (App Router, Turbopack)
+- **Language** — TypeScript
+- **Styling** — Tailwind CSS v4, glassmorphism design system
+- **3D** — Three.js / React Three Fiber
+- **Astrology** — `astronomy-engine` (JPL DE430), `geo-tz` for DST-aware timezone resolution
+- **AI** — Claude API (Anthropic) with live ephemeris + space-weather context
+- **Geocoding** — OpenStreetMap Nominatim (no API key required)
+- **State** — Zustand with `persist` middleware
+
+---
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Optional — add API keys to `.env.local` for full functionality:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+ANTHROPIC_API_KEY=...   # Research Agent + AI feed events
+TAVILY_API_KEY=...      # Web-search grounding for the Research Agent
+NASA_API_KEY=...        # APOD + higher-rate NASA endpoints (DEMO_KEY works for dev)
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Status
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+🚧 **Work in progress.** Core natal chart engine and live space weather are stable. The following are still being built out:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Transits & synastry calculations
+- Personality World procedural terrain
+- Full AI feed event pipeline
+- Mobile layout polish
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
